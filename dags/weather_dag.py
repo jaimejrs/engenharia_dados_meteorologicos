@@ -29,7 +29,7 @@ url = f'https://api.openweathermap.org/data/2.5/weather?q=Fortaleza,BR&units=met
     schedule='0 */1 * * * ',
     start_date=datetime(2026, 3, 1),
     catchup=False,
-    tags=['weather', 'etl', 'se inscreve no canal!']
+    tags=['weather', 'etl', 'fortaleza']
 )
 def weather_pipeline():
     

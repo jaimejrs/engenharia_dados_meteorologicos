@@ -14,7 +14,7 @@ load_dotenv(env_path)
 user = os.getenv('user')
 password = os.getenv('password')
 database = os.getenv('database')
-host = 'host.docker.internal'
+host = 'postgres'
   
 def get_engine():
     logging.info(f"→ Conectando em {host}:5432/{database}")
@@ -25,6 +25,7 @@ def get_engine():
 engine = get_engine()
 
 def load_weather_data(table_name:str, df):
+    engine = get_engine() # <-- Mova para cá
     df.to_sql(
         name=table_name,
         con=engine,
